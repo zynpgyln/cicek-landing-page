@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Landing Page</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>E-ÇİÇEK</h1>
+    <nav>
+      <ul>
+        <li><a href="#hero">Ana</a></li>
+        <li><a href="#features">Özellikler</a></li>
+        <li><a href="#gallery">Galeri</a></li>
+        <li><a href="#contact">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="hero">
+     <h3>ÇİÇEK DÜKKANI'MA</h3>
+     <h2>Hoşgeldiniz!</h2>
+     
+     
+    </section>
+
+    <section id="features">
+     <h2>Özelliklerimiz</h2>
+      <div class="feature" data-feature="1">
+        <img src="images/icon1.jpg" alt="Özellik 1" class="feature-icon">
+      <h3>Buket Aranjmanları</h3>
+     </div>
+     <div class="feature" data-feature="2">
+       <img src="images/icon2.jpg" alt="Özellik 2" class="feature-icon">
+      <h3>Tetaryum</h3>
+     </div>
+     <div class="feature" data-feature="3">
+      <img src="images/icon3.jpg" alt="Özellik 3" class="feature-icon">
+      <h3>Saksı Çiçekleri</h3>
+     </div>
+    </section>
+
+    <section id="gallery">
+       <h2>Galeri</h2>
+      <div class="gallery">
+        <div class="gallery-item"><img src="images/tetaryum1.jpg" alt="Tetaryum 1"></div>
+        <div class="gallery-item"><img src="images/tetaryum2.jpg" alt="Tetaryum 2"></div>
+        <div class="gallery-item"><img src="images/tetaryum3.jpg" alt="Tetaryum 3"></div>
+        <div class="gallery-item"><img src="images/tetaryum4.jpg" alt="Tetaryum 4"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+   <p>&copy; 2025 Zeynep Geylani</p>
+  </footer>
+  
+<script>
+  // Feature kutularını seç
+ const features = document.querySelectorAll('.feature');
+  // Galeri içindeki img öğelerini seç
+ const galleryItems = document.querySelectorAll('.gallery-item img');
+
+  // Her feature için 4 görsel tanımla
+ const featureImages = {
+  1: [
+    'images/buket1.jpg',
+    'images/buket2.jpg',
+    'images/buket3.jpg',
+    'images/buket4.jpg'
+  ],
+  2: [
+    'images/tetaryum1.jpg',
+    'images/tetaryum2.jpg',
+    'images/tetaryum3.jpg',
+    'images/tetaryum4.jpg'
+  ],
+  3: [
+    'images/saksi1.jpg',
+    'images/saksi2.jpg',
+    'images/saksi3.jpg',
+    'images/saksi4.jpg'
+  ]
+};
+
+// Her feature kutusuna tıklama olayı ekle
+features.forEach(feature => {
+  feature.addEventListener('click', () => {
+    
+    // Önce tüm kutulardan active class'ı kaldır
+    features.forEach(f => f.classList.remove('active'));
+    
+    // Tıklanan kutuya active class ekle
+    feature.classList.add('active');
+
+    // Galeri görsellerini değiştir
+    const num = feature.getAttribute('data-feature');
+    galleryItems.forEach((img, index) => {
+      img.src = featureImages[num][index];
+    });
+  });
+});
+</script>
+
+</body>
+</html>
